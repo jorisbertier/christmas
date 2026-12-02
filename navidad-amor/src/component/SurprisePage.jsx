@@ -54,9 +54,9 @@ const composants = {
   // 24: ChristmasFinalHouse
   1: DayOneMusicBox,
   2: ChristmasMuseum,
-  3: Christmaschoir,
+  3: UglyChristmasSweater,
   4: GiftSled,
-  5: UglyChristmasSweater,
+  5: Christmaschoir,
   6: ChristmasVillage,
   7: ChristmasLoveLetter,
   8: ChristmasBall,
