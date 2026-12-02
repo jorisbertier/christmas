@@ -263,9 +263,10 @@ export default function SecretNoel() {
                       </p>
                     </div>
                     <div className="sn-clue">
+                      *Debes encontrar una palabra*<br></br>
                       **La fórmula secreta:**<br></br>
 
-Suma el valor de cada letra según su posición en el alfabeto. Después, escribe el resultado dos veces seguidas para obtener un código de 4 cifras. ❤️
+Suma el valor de cada letra de esa palabra según su posición en el alfabeto. Después, escribe el resultado dos veces seguidas para obtener un código de 4 cifras. ❤️
 </div>
                   </div>
 

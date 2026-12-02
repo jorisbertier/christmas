@@ -156,9 +156,9 @@ export default function Village() {
         ? 0
         : maintenant.getFullYear() > 2026
         ? 24
-        : maintenant.getMonth() < 11
+        : maintenant.getMonth() < 10
             ? 0
-            : maintenant.getMonth() > 11
+            : maintenant.getMonth() > 10
             ? 24
             : Math.min(maintenant.getDate(), 24);
     // decembre = 11
