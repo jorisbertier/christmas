@@ -10,7 +10,7 @@ export default function ChristmasPaper() {
     src: "/christmas.riv",
     stateMachines: "State Machine 1",
     autoplay: true,
-  });
+  }); 
 
   useEffect(() => {
     if (!rive) return;

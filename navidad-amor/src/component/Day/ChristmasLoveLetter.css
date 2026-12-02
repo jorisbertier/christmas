@@ -16,7 +16,7 @@
 
 /* ---------- scène 3D : scene(perspective) > btn > float > tilt > env > pièces ---------- */
 .cll-scene{perspective:1300px;perspective-origin:50% 35%}
-.cll-btn{transform-style:preserve-3d;cursor:default;outline:none;-webkit-tap-highlight-color:transparent}
+.cll-btn{transform-style:preserve-3d;cursor:default;outline:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .cll-btn.cll-idle{cursor:pointer}
 .cll-btn:focus-visible .cll-env{outline:3px solid rgba(243,207,107,.8);outline-offset:10px}
 .cll-float{transform-style:preserve-3d;animation:cll-float 5s ease-in-out infinite}
@@ -28,7 +28,8 @@
 }
 .cll-idle:hover .cll-tilt{--s:1.07}
 
-.cll-env{position:relative;width:min(82vw,360px);aspect-ratio:3/2;transform-style:preserve-3d}
+/* responsive : s'adapte à la largeur ET à la hauteur (téléphone, paysage, tablette) */
+.cll-env{position:relative;width:max(190px,min(82vw,480px,calc((100dvh - 15rem) * 1.5)));aspect-ratio:3/2;transform-style:preserve-3d}
 .cll-env>*{position:absolute}
 .cll-shadow{left:4%;right:4%;bottom:-16%;height:16%;background:radial-gradient(ellipse at center,rgba(0,0,0,.55),transparent 70%);transform:translateZ(-40px)}
 

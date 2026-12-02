@@ -2,6 +2,7 @@ import { memo, useCallback, useEffect, useRef, useState } from "react";
 
 /**
  * ChristmasLoveLetter — un seul fichier, Tailwind + keyframes embarquées, zéro dépendance.
+ * Version responsive : téléphones (portrait/paysage), tablettes, encoches (safe-area).
  *
  * <ChristmasLoveLetter
  *   open={letterOpen}
@@ -346,6 +347,7 @@ const Envelope = memo(
             trigger();
           }
         }}
+        style={{ WebkitTapHighlightColor: "transparent", touchAction: "manipulation" }}
         className={`group relative select-none rounded-2xl outline-none ${idle ? "cursor-pointer focus-visible:ring-4 focus-visible:ring-[#f3cf6b]/80 focus-visible:ring-offset-8 focus-visible:ring-offset-transparent" : "cursor-default"}`}
       >
         <Defs t={t} />
@@ -359,7 +361,12 @@ const Envelope = memo(
             className={`transition-transform duration-300 ease-out ${idle ? "group-hover:[--s:1.06] group-focus-visible:[--s:1.06]" : ""}`}
             style={{ transform: "perspective(1100px) rotateX(calc(7deg + var(--rx,0deg))) rotateY(var(--ry,0deg)) scale(var(--s,1))" }}
           >
-            <div className="relative aspect-[40/27] w-[min(84vw,400px)]">
+            {/* RESPONSIVE : largeur adaptée à la largeur ET à la hauteur de l'écran
+                (téléphone portrait, paysage, tablette) */}
+            <div
+              className="relative aspect-[40/27]"
+              style={{ width: "max(190px, min(84vw, 520px, calc((100dvh - 15rem) * 1.48)))" }}
+            >
               {/* ombre au sol */}
               <div className="pointer-events-none absolute -bottom-[13%] left-[6%] right-[6%] h-[13%]" style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,.55), transparent 70%)" }} />
 
@@ -809,7 +816,7 @@ export default function ChristmasLoveLetter({
       aria-modal="true"
       aria-label="Carta de amor de Navidad"
       onPointerMove={onPointerMove}
-      className={`fixed inset-0 z-50 flex items-center justify-center overflow-hidden ${blur ? "backdrop-blur-sm" : ""}`}
+      className={`fixed inset-0 z-50 flex h-[100dvh] items-center justify-center overflow-hidden ${blur ? "backdrop-blur-sm" : ""}`}
       style={{ opacity: shown && !leaving ? 1 : 0, transition: "opacity .6s ease", background: "radial-gradient(ellipse at center, rgba(52,8,18,.8), rgba(8,2,6,.95))" }}
     >
       <style>{KEYFRAMES}</style>
@@ -819,7 +826,8 @@ export default function ChristmasLoveLetter({
         type="button"
         onClick={close}
         aria-label="Cerrar la carta"
-        className="absolute right-4 top-4 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-[#d9b44a]/60 bg-black/30 text-xl text-[#f3dc9a] transition hover:bg-black/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f3cf6b]"
+        className="absolute z-40 flex h-11 w-11 items-center justify-center rounded-full border border-[#d9b44a]/60 bg-black/30 text-xl text-[#f3dc9a] transition hover:bg-black/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f3cf6b]"
+        style={{ top: "max(1rem, env(safe-area-inset-top))", right: "max(1rem, env(safe-area-inset-right))" }}
       >
         ×
       </button>
@@ -839,21 +847,29 @@ export default function ChristmasLoveLetter({
         </div>
 
         <div
-          className="pointer-events-none absolute left-1/2 top-full mt-12 w-[90vw] max-w-md -translate-x-1/2 text-center transition-opacity duration-300"
+          className="pointer-events-none absolute left-1/2 top-full mt-8 w-[90vw] max-w-md -translate-x-1/2 text-center transition-opacity duration-300 sm:mt-12 [@media(max-height:480px)]:hidden"
           style={{ opacity: phase === "envelope" ? 1 : 0, fontFamily: SERIF }}
         >
-          <p className="text-xl italic text-[#f6e3b0]" style={{ textShadow: "0 2px 12px rgba(0,0,0,.6)" }}>
+          <p className="text-lg italic text-[#f6e3b0] sm:text-xl" style={{ textShadow: "0 2px 12px rgba(0,0,0,.6)" }}>
             Una carta especial te está esperando…
           </p>
           <p className="mt-2 text-sm italic text-[#f6e3b0]/65">Haz clic para abrir tu carta ❤️</p>
         </div>
       </div>
 
-      {/* LETTRE (inchangée) */}
+      {/* LETTRE (inchangée visuellement, adaptée aux écrans) */}
       {letterVisible && (
-        <div className="absolute inset-0 z-20 flex items-center justify-center p-3 sm:p-6">
+        <div
+          className="absolute inset-0 z-20 flex items-center justify-center"
+          style={{
+            paddingTop: "max(clamp(.75rem, 2.5vw, 1.5rem), env(safe-area-inset-top))",
+            paddingBottom: "max(clamp(.75rem, 2.5vw, 1.5rem), env(safe-area-inset-bottom))",
+            paddingLeft: "max(clamp(.75rem, 2.5vw, 1.5rem), env(safe-area-inset-left))",
+            paddingRight: "max(clamp(.75rem, 2.5vw, 1.5rem), env(safe-area-inset-right))",
+          }}
+        >
           <div
-            className="relative flex max-h-full w-[min(94vw,580px)] flex-col rounded-[4px]"
+            className="relative flex max-h-full w-[min(94vw,580px)] flex-col rounded-[4px] md:w-[min(82vw,700px)]"
             style={{
               background:
                 "radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.7),transparent 55%), radial-gradient(ellipse at 90% 100%,rgba(190,140,70,.22),transparent 55%), linear-gradient(170deg,#fbf3df,#f1e3c3)",
@@ -867,23 +883,27 @@ export default function ChristmasLoveLetter({
           >
             <div className="pointer-events-none absolute inset-2 rounded-[2px] border border-[#c9a13b]/70" style={{ animation: "cll-border 1.4s ease .8s both" }} />
             <div className="pointer-events-none absolute inset-[13px] rounded-[2px] border border-[#c9a13b]/30" style={{ animation: "cll-border 1.4s ease 1.1s both" }} />
-            <Holly className="pointer-events-none absolute -left-3 -top-4 z-10 w-24 sm:w-28" />
-            <Holly className="pointer-events-none absolute -bottom-4 -right-3 z-10 w-24 rotate-180 sm:w-28" />
+            <Holly className="pointer-events-none absolute -left-3 -top-4 z-10 w-16 min-[380px]:w-24 sm:w-28" />
+            <Holly className="pointer-events-none absolute -bottom-4 -right-3 z-10 w-16 rotate-180 min-[380px]:w-24 sm:w-28" />
 
-            <div ref={scrollRef} className="min-h-0 overflow-y-auto px-8 pb-8 pt-12 sm:px-14 sm:pb-10 sm:pt-14" style={{ scrollbarWidth: "thin" }}>
+            <div
+              ref={scrollRef}
+              className="min-h-0 overflow-y-auto overscroll-contain px-6 pb-8 pt-10 min-[380px]:px-8 min-[380px]:pt-12 sm:px-14 sm:pb-10 sm:pt-14"
+              style={{ scrollbarWidth: "thin", WebkitOverflowScrolling: "touch" }}
+            >
               <h2
-                className="text-center text-5xl leading-tight text-[#8a1226] sm:text-6xl"
+                className="text-center text-4xl leading-tight text-[#8a1226] min-[380px]:text-5xl sm:text-6xl"
                 style={{ fontFamily: SCRIPT, animation: "cll-ink 1.2s ease-out .9s both", textShadow: "0 1px 0 rgba(217,180,74,.5)" }}
               >
                 {title}
               </h2>
               <div className="mx-auto my-4 flex items-center justify-center gap-3 text-[#c9a13b]" aria-hidden="true">
-                <span className="h-px w-16 bg-[#c9a13b]/60" />
+                <span className="h-px w-12 bg-[#c9a13b]/60 sm:w-16" />
                 <span>✦</span>
-                <span className="h-px w-16 bg-[#c9a13b]/60" />
+                <span className="h-px w-12 bg-[#c9a13b]/60 sm:w-16" />
               </div>
 
-              <div style={{ fontFamily: SERIF }} className="space-y-5 text-[1.22rem] italic leading-[1.75] text-[#3b1a1f] sm:text-[1.32rem]">
+              <div style={{ fontFamily: SERIF }} className="space-y-5 text-[1.08rem] italic leading-[1.7] text-[#3b1a1f] min-[380px]:text-[1.22rem] min-[380px]:leading-[1.75] sm:text-[1.32rem] md:text-[1.4rem]">
                 {paragraphs.map((text, i) => {
                   const shownText = visibleText(i, text);
                   return (
@@ -900,7 +920,7 @@ export default function ChristmasLoveLetter({
               </div>
 
               <div className="mt-8 text-center transition-opacity duration-[1800ms]" style={{ opacity: phase === "finished" ? 1 : 0 }}>
-                <p className="text-3xl text-[#8a1226] sm:text-4xl" style={{ fontFamily: SCRIPT }}>{signature}</p>
+                <p className="text-2xl text-[#8a1226] min-[380px]:text-3xl sm:text-4xl" style={{ fontFamily: SCRIPT }}>{signature}</p>
                 <Heart className={`mx-auto mt-3 h-10 w-10 ${phase === "finished" ? "cll-bh" : ""}`} glow color="#e11d3c" />
               </div>
 
@@ -927,4 +947,4 @@ export default function ChristmasLoveLetter({
 }
 
 const btn =
-  "rounded-full border border-[#c9a13b] bg-transparent px-5 py-2 text-lg italic text-[#6b0f1d] transition hover:bg-[#c9a13b]/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a1226]";
+  "rounded-full border border-[#c9a13b] bg-transparent px-4 py-2 text-base italic text-[#6b0f1d] transition hover:bg-[#c9a13b]/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8a1226] sm:px-5 sm:text-lg";
