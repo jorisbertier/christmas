@@ -26,6 +26,7 @@ import DayOneMusicBox from "./Day/DayOneMusicBox";
 import ChristmasMuseum from "./Day/ChristmasMuseem";
 import ChristmasPapillotes from "./Day/ChristmasPapillotes";
 import PyjamaChoice from "./Day/PyjamaChoice";
+import AirpodGift from "./Day/AirpodGift";
 
 const composants = {
   // 1: DayOneMusicBox,
@@ -74,7 +75,7 @@ const composants = {
   20: SecretCard,
   21: ChristmasAwards,
   22: GiftChoice,
-  23: PhotoGallery,
+  23: AirpodGift,
   24: ChristmasFinalHouse
 };
 

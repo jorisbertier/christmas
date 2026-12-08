@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import photo from "../../assets/manjar.jpg";
 
 const SECRET_CODE = "4747";
 
@@ -230,7 +231,7 @@ export default function SecretNoel() {
             {/* En-tête */}
             <header className="sn-head">
               <p className="sn-kick">Una Navidad mágica</p>
-              <h2 className="sn-title">Un regalo para ti</h2>
+              <h2 className="sn-title">Un regalo para ti de tu eleccion</h2>
               <div className="sn-orn"><i /><span>✦</span><i /></div>
             </header>
 
@@ -297,7 +298,7 @@ Suma el valor de cada letra de esa palabra según su posición en el alfabeto. D
                       aria-label="Código secreto"
                     />
 
-                    {erreur && <p role="alert" className="sn-err">¡No es correcto! Inténtalo otra vez, mi amor. ❤️</p>}
+                    {erreur && <p role="alert" className="sn-err">¡No es correcto! Inténtalo otra vez</p>}
 
                     <div className="sn-pad" role="group" aria-label="Teclado numérico">
                       {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((d) => <button key={d} type="button" className="sn-key" onClick={() => press(d)} aria-label={d}>{d}</button>)}
@@ -313,15 +314,10 @@ Suma el valor de cada letra de esa palabra según su posición en el alfabeto. D
             ) : (
               <div className="sn-open">
                 <p className="kick">✦ El secreto ha sido revelado ✦</p>
-                <div className="sn-letter">
-                  <div className="sn-mail" aria-hidden="true">💌</div>
-                  <h3>Mon plus beau cadeau, c'est toi.</h3>
-                  <div className="sn-rule" />
-                  <p>Si je pouvais demander un seul vœu à Noël, je ne demanderais ni étoile, ni cadeau, ni miracle.</p>
-                  <p>Je demanderais simplement encore mille Noëls à tes côtés, mille réveils près de toi, et mille raisons de te faire sourire.</p>
-                  <p className="love">Eres mi lugar favorito en el mundo. ❤️</p>
+                {/* <div className="sn-letter"> */}
+                  <img src={photo} alt="" aria-hidden="true" className="h-[40%] w-[40%] mx-auto" />
                   <Seal />
-                </div>
+                {/* </div> */}
                 <button type="button" className="sn-close" onClick={() => { setOuvert(false); setCode(""); }}>Cerrar el secreto</button>
               </div>
             )}
