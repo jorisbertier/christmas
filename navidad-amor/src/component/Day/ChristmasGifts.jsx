@@ -185,6 +185,63 @@ const CSS = `
   .cg-flake,.cg-hp,.cg-bulb,.cg-mystery,.cg-emoji,.cg-heart-big,.cg-orn.now,.cg-btn::after,.cg-snd[data-on="true"] i::after{animation:none !important}
   .cg-fade{animation-duration:.01s}.cg-bg{transition-duration:.01s}
 }
+
+/* ===== RESPONSIVE (les styles d'origine ne changent pas) ===== */
+.cg{max-height:100dvh}
+.cg-stage{display:flex;flex-direction:column;align-items:center;width:100%;height:100%;min-height:0}
+
+/* petit écran étroit (portrait) */
+@media (max-width:420px){
+  .cg-snd span{display:none}
+  .cg-snd{padding:0 6px}
+}
+
+/* ===== TÉLÉPHONE EN PAYSAGE : tout tient sans scroll ===== */
+@media (orientation:landscape) and (max-height:600px){
+  html:has(.cg),body:has(.cg){overflow:hidden}
+  .cg{height:100dvh}
+  .cg-in{padding:8px clamp(14px,3.4cqw,34px) 6px}
+  .cg-head{margin-top:0}
+  .cg-kick{font-size:9px}
+  .cg-h{font-size:clamp(14px,5.4dvh,24px)}
+  .cg-snd{height:30px}
+  .cg-snd i{width:22px;height:22px;font-size:12px}
+  .cg-prog{margin-top:4px}
+  .cg-orn{width:clamp(11px,4.6dvh,20px)}
+  .cg-main{padding-top:4px}
+  .cg-foot{display:none}
+
+  /* GIFs : de haut en bas = texte, image, légende centrée (bouton à droite, sur la même ligne) */
+  .cg-stage{display:grid;grid-template-columns:minmax(130px,1fr) auto minmax(130px,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;row-gap:clamp(3px,1.2dvh,8px);column-gap:clamp(8px,1.6cqw,16px);justify-items:center;align-items:center}
+  .cg-stage>.cg-tag{grid-area:1/1/2/4;font-size:8px;padding:.2em .9em;letter-spacing:.16em}
+  .cg-stage>.cg-text{grid-area:2/1/3/4;margin:0;max-width:none;font-size:clamp(15px,6.8dvh,28px)}
+  .cg-stage>.cg-frame{grid-area:3/1/4/4;width:100%;height:100%;margin:0}
+  .cg-stage>.cg-cap{grid-area:4/1/5/4;justify-self:center;margin:0;max-width:max(160px,calc(100% - 330px));font-size:clamp(11px,3.8dvh,16px);padding:.3em 1.8em}
+  .cg-stage>.cg-btn{grid-area:4/3;justify-self:end;position:relative;z-index:2;font-size:clamp(10px,3.4dvh,14px);padding:.5em 1.4em;letter-spacing:.14em}
+  .cg-ring{padding:6px}
+  .cg-gold{padding:3px}
+  .cg-mat{padding:4px}
+
+  /* Intro : boule à gauche, texte à droite */
+  .cg-intro{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(14px,4cqw,40px);align-items:center;justify-items:start;text-align:left;max-width:none;width:100%}
+  .cg-intro>.cg-mystery{grid-column:1;grid-row:1/6;width:clamp(56px,34dvh,140px)}
+  .cg-intro>:not(.cg-mystery){grid-column:2}
+  .cg-intro .cg-tag{margin-top:0!important}
+  .cg-big{font-size:clamp(22px,13dvh,54px)}
+  .cg-p{margin:.4em 0 0;font-size:clamp(12px,4.6dvh,17px)}
+  .cg-chip{margin:.6em 0;padding:.3em 1em;font-size:clamp(11px,4dvh,15px)}
+  .cg-intro .cg-btn{font-size:clamp(11px,3.8dvh,15px)}
+
+  /* Final : titre à gauche, lettre à droite */
+  .cg-end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-rows:auto auto auto auto auto;column-gap:clamp(14px,4cqw,36px);align-items:center;justify-items:center;max-width:none;width:100%}
+  .cg-end>.cg-heart-big{grid-area:1/1;width:clamp(34px,16dvh,64px)}
+  .cg-end>.cg-tag{grid-area:2/1;margin-top:0!important}
+  .cg-end>.cg-big{grid-area:3/1;font-size:clamp(20px,10dvh,42px)}
+  .cg-end>.cg-letter{grid-area:1/2/4/3;margin:0;padding:12px 18px}
+  .cg-end>.cg-letter p{font-size:clamp(11px,4.4dvh,17px);line-height:1.35}
+  .cg-end>.cg-sign{grid-area:4/2;margin:6px 0 0}
+  .cg-end>.cg-btn{grid-area:5/2;margin-top:6px!important}
+}
 `;
 
 /* ------------------------------------------------------------------ */
@@ -289,71 +346,58 @@ export default function ChristmasGifts() {
   const isLove = current >= 5;
   const stage = stages[current];
   const theme = isLove || finished ? "love" : "fun";
-useEffect(() => {
-  // Arrête la musique lorsque la page est fermée
-  const handlePageHide = () => {
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.currentTime = 0;
-    }
-  };
 
-  // Arrête la musique lorsque l'onglet devient invisible
-  const handleVisibilityChange = () => {
-    if (document.hidden && audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.currentTime = 0;
-    }
-  };
+  useEffect(() => {
+    // Arrête la musique lorsque la page est fermée
+    const handlePageHide = () => {
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current.currentTime = 0;
+      }
+    };
 
-  window.addEventListener("pagehide", handlePageHide);
-  document.addEventListener("visibilitychange", handleVisibilityChange);
+    // Arrête la musique lorsque l'onglet devient invisible
+    const handleVisibilityChange = () => {
+      if (document.hidden && audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current.currentTime = 0;
+      }
+    };
 
-  return () => {
-    clearTimeout(twistTimer.current);
+    window.addEventListener("pagehide", handlePageHide);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
-    window.removeEventListener("pagehide", handlePageHide);
-    document.removeEventListener("visibilitychange", handleVisibilityChange);
-
-    // Ne pas arrêter la musique ici :
-    // cela pourrait couper la musique lors d'un remontage React.
-  };
-}, []);
+    return () => {
+      clearTimeout(twistTimer.current);
+      window.removeEventListener("pagehide", handlePageHide);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      // Ne pas arrêter la musique ici :
+      // cela pourrait couper la musique lors d'un remontage React.
+    };
+  }, []);
 
   useEffect(() => {
     playMusic(BACKGROUND_MUSIC);
   }, []);
 
-  // const playMusic = (src) => {
-  //   const audio = audioRef.current;
-  //   if (!audio || !soundOn) return;
-
-  //   audio.src = src;
-  //   audio.volume = 0.45;
-  //   audio.load();
-
-  //   audio.play().catch(() => {
-  //     // La lecture peut être bloquée par le navigateur.
-  //   });
-  // };
-
   const playMusic = (src = BACKGROUND_MUSIC) => {
-  const audio = audioRef.current;
-  if (!audio || !soundOn) return;
+    const audio = audioRef.current;
+    if (!audio || !soundOn) return;
 
-  if (audio.src !== new URL(src, window.location.href).href) {
-    audio.src = src;
-  }
+    if (audio.src !== new URL(src, window.location.href).href) {
+      audio.src = src;
+    }
 
-  audio.volume = 0.45;
-  audio.loop = true;
+    audio.volume = 0.45;
+    audio.loop = true;
 
-  audio.play()
-    .then(() => setMusicStarted(true))
-    .catch((error) => {
-      console.warn("Lecture automatique bloquée par le navigateur :", error);
-    });
-};
+    audio.play()
+      .then(() => setMusicStarted(true))
+      .catch((error) => {
+        console.warn("Lecture automatique bloquée par le navigateur :", error);
+      });
+  };
+
   const toggleSound = () => {
     const audio = audioRef.current;
 
@@ -402,13 +446,7 @@ useEffect(() => {
   const restart = () => {
     setCurrent(-1);
     setFinished(false);
-    // setMusicStarted(false);
     setTwist(0);
-
-    // if (audioRef.current) {
-    //   audioRef.current.pause();
-    //   audioRef.current.currentTime = 0;
-    // }
   };
 
   const snow = useMemo(() => { const r = rng(7); return Array.from({ length: 30 }, (_, i) => ({ id: i, left: r() * 100, size: r() * 4 + 2, dur: r() * 7 + 9, delay: -r() * 14, o: 0.35 + r() * 0.5 })); }, []);
@@ -486,7 +524,7 @@ useEffect(() => {
 
           {/* Écran des GIFs */}
           {stage && !finished && (
-            <div key={current} className="cg-fade" style={{ display: "flex", flexDirection: "column", alignItems: "center", width: "100%", height: "100%", minHeight: 0 }}>
+            <div key={current} className="cg-fade cg-stage">
               <div className="cg-tag">
                 <span aria-hidden="true">{stage.type === "fun" ? "✦" : "♥"}</span>
                 {stage.type === "fun" ? "LAS COSAS QUE ME HACEN REÍR" : "LAS COSAS QUE AMO DE TI"}

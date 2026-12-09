@@ -277,6 +277,38 @@ const CSS = `
   .pp-flake,.pp-lb,.pp-hint,.pp-glint,.pp-wait,.pp-conf{animation:none !important}
   .pp-item,.pp-big,.pp-big.shake,.pp-big.burst,.pp-slip,.pp-choc,.pp-veil,.pp-shard,.pp-spk{animation-duration:.01s !important;animation-delay:0s !important}
 }
+
+/* ===== RESPONSIVE : paysage peu haut (téléphone) ===== */
+@keyframes pp-choc-side{from{opacity:0;transform:scale(.2) rotate(-30deg)}to{opacity:1;transform:scale(1) rotate(-4deg)}}
+
+@media (orientation:landscape) and (max-height:600px){
+  /* en-tête plus compact */
+  .pp-head{padding-top:clamp(22px,7dvh,34px)}
+  .pp-sub{display:none}
+  .pp-count{margin-top:4px}
+
+  /* papillote ouverte : chocolat à gauche, papier à droite (plus de chevauchement) */
+  .pp-veil{padding:8px}
+  .pp-sc{width:min(100%,860px);max-height:100%;flex-direction:row;gap:clamp(12px,3cqw,28px);align-items:center;justify-content:center}
+  .pp-choc{position:static;flex:none;transform:none;width:clamp(80px,min(20cqw,42dvh),150px);animation-name:pp-choc-side}
+  .pp-slip{margin-top:0;flex:1 1 0;min-width:0;width:auto;max-width:520px;padding:12px 18px 10px}
+  .pp-badge{font-size:clamp(9px,3dvh,12px)}
+  .pp-text{margin:.4em 0 0;font-size:clamp(13px,5.2dvh,22px);line-height:1.3}
+  .pp-ans{margin-top:.4em;padding:.3em .8em}
+  .pp-ans b{font-size:clamp(18px,7dvh,28px)}
+  .pp-acts{margin-top:8px;gap:6px}
+  .pp-btn{font-size:clamp(11px,3.8dvh,15px);padding:.3em 1em}
+  .pp-big{width:min(60cqw,300px,80dvh)}
+
+  /* écran de fin */
+  .pp-done .pp-slip{flex:none;width:min(100%,520px)}
+  .pp-done h2{font-size:clamp(20px,9dvh,34px)}
+}
+
+/* paysage très bas (320–430px de haut) */
+@media (orientation:landscape) and (max-height:430px){
+  .pp-kick{display:none}
+}
 `;
 
 /* ------------------------------------------------------------------ */
